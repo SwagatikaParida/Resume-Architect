@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Resume Builder API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: resumes
+    description: Resume operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,137 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /resumes:
+    get:
+      operationId: listResumes
+      tags: [resumes]
+      summary: List all resumes
+      responses:
+        "200":
+          description: List of resumes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResumeSummary"
+    post:
+      operationId: createResume
+      tags: [resumes]
+      summary: Create a new resume
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateResumeRequest"
+      responses:
+        "201":
+          description: Resume created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resume"
+
+  /resumes/{id}:
+    get:
+      operationId: getResume
+      tags: [resumes]
+      summary: Get a resume by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Resume found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resume"
+        "404":
+          description: Resume not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateResume
+      tags: [resumes]
+      summary: Update a resume
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateResumeRequest"
+      responses:
+        "200":
+          description: Resume updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resume"
+        "404":
+          description: Resume not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteResume
+      tags: [resumes]
+      summary: Delete a resume
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Resume deleted
+        "404":
+          description: Resume not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /resumes/{id}/ats-score:
+    post:
+      operationId: analyzeAtsScore
+      tags: [resumes]
+      summary: Analyze ATS score for a resume against a job description
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AtsAnalysisRequest"
+      responses:
+        "200":
+          description: ATS analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AtsAnalysisResult"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +166,335 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    PersonalInfo:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+        website:
+          type: string
+        linkedin:
+          type: string
+        github:
+          type: string
+        summary:
+          type: string
+        jobTitle:
+          type: string
+        photo:
+          type: string
+      required:
+        - fullName
+        - email
+
+    WorkExperience:
+      type: object
+      properties:
+        id:
+          type: string
+        company:
+          type: string
+        position:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        current:
+          type: boolean
+        location:
+          type: string
+        description:
+          type: string
+        highlights:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - company
+        - position
+        - startDate
+
+    Education:
+      type: object
+      properties:
+        id:
+          type: string
+        institution:
+          type: string
+        degree:
+          type: string
+        field:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        current:
+          type: boolean
+        gpa:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+      required:
+        - id
+        - institution
+        - degree
+        - startDate
+
+    Skill:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        level:
+          type: integer
+          minimum: 1
+          maximum: 5
+        category:
+          type: string
+      required:
+        - id
+        - name
+        - level
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        technologies:
+          type: array
+          items:
+            type: string
+        url:
+          type: string
+        github:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+      required:
+        - id
+        - name
+        - description
+
+    Certification:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        issuer:
+          type: string
+        date:
+          type: string
+        expiry:
+          type: string
+        credentialId:
+          type: string
+        url:
+          type: string
+      required:
+        - id
+        - name
+        - issuer
+
+    Language:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        proficiency:
+          type: string
+          enum: [native, fluent, advanced, intermediate, basic]
+      required:
+        - id
+        - name
+        - proficiency
+
+    ResumeData:
+      type: object
+      properties:
+        personalInfo:
+          $ref: "#/components/schemas/PersonalInfo"
+        workExperience:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkExperience"
+        education:
+          type: array
+          items:
+            $ref: "#/components/schemas/Education"
+        skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/Skill"
+        projects:
+          type: array
+          items:
+            $ref: "#/components/schemas/Project"
+        certifications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Certification"
+        languages:
+          type: array
+          items:
+            $ref: "#/components/schemas/Language"
+        sectionOrder:
+          type: array
+          items:
+            type: string
+      required:
+        - personalInfo
+
+    Resume:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        template:
+          type: string
+        data:
+          $ref: "#/components/schemas/ResumeData"
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - template
+        - data
+        - createdAt
+        - updatedAt
+
+    ResumeSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        template:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - template
+        - createdAt
+        - updatedAt
+
+    CreateResumeRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        template:
+          type: string
+        data:
+          $ref: "#/components/schemas/ResumeData"
+      required:
+        - title
+        - template
+        - data
+
+    UpdateResumeRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        template:
+          type: string
+        data:
+          $ref: "#/components/schemas/ResumeData"
+
+    AtsAnalysisRequest:
+      type: object
+      properties:
+        jobDescription:
+          type: string
+      required:
+        - jobDescription
+
+    AtsKeyword:
+      type: object
+      properties:
+        keyword:
+          type: string
+        found:
+          type: boolean
+        importance:
+          type: string
+          enum: [high, medium, low]
+      required:
+        - keyword
+        - found
+        - importance
+
+    AtsAnalysisResult:
+      type: object
+      properties:
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        keywords:
+          type: array
+          items:
+            $ref: "#/components/schemas/AtsKeyword"
+        suggestions:
+          type: array
+          items:
+            type: string
+        matchedKeywords:
+          type: array
+          items:
+            type: string
+        missingKeywords:
+          type: array
+          items:
+            type: string
+      required:
+        - score
+        - keywords
+        - suggestions
+        - matchedKeywords
+        - missingKeywords

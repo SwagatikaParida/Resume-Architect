@@ -1,0 +1,16 @@
+packages:
+  "@hello-pangea/dnd": "Drag and drop functionality for reordering resume sections"
+  "react-to-print": "Handle high-quality PDF exporting and printing of the resume component"
+  "use-debounce": "Debounce auto-save updates to the API"
+  "uuid": "Generate stable unique IDs for new list items in the builder"
+  "framer-motion": "Smooth animations for UI transitions and list updates"
+  "date-fns": "Formatting dates safely and consistently"
+
+images:
+  - path: "artifacts/resume-builder/public/images/auth-bg.png"
+    description: "Abstract gradient background in deep indigo and slate with subtle soft light leaks, professional and clean"
+    aspect_ratio: "16:9"
+
+notes:
+  - Standard CRUD API from @workspace/api-client-react is used.
+  - Resume builder relies heavily on local state and debounced syncing to backend to provide a snappy live-preview experience.
