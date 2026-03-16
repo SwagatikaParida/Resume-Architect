@@ -44,11 +44,11 @@
 }
 
 :root {
-  --background: 210 20% 98%;
+  --background: 210 17% 98%;
   --foreground: 222 47% 11%;
   --border: 214 32% 91%;
   --input: 214 32% 91%;
-  --ring: 235 86% 65%;
+  --ring: 250 84% 60%;
   --radius: 0.75rem;
 
   --card: 0 0% 100%;
@@ -57,8 +57,8 @@
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
 
-  /* Deep Indigo */
-  --primary: 235 86% 65%;
+  /* Rich Violet-Indigo */
+  --primary: 250 84% 60%;
   --primary-foreground: 210 40% 98%;
 
   --secondary: 210 40% 96%;
@@ -67,8 +67,9 @@
   --muted: 210 40% 96%;
   --muted-foreground: 215 16% 47%;
 
-  --accent: 210 40% 96%;
-  --accent-foreground: 222 47% 11%;
+  /* Emerald */
+  --accent: 150 84% 40%;
+  --accent-foreground: 210 40% 98%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
@@ -79,16 +80,16 @@
   --foreground: 210 40% 98%;
   --border: 217 33% 17%;
   --input: 217 33% 17%;
-  --ring: 235 86% 65%;
+  --ring: 250 84% 60%;
 
-  --card: 222 47% 11%;
+  --card: 224 40% 14%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222 47% 11%;
+  --popover: 224 40% 14%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 235 86% 65%;
-  --primary-foreground: 222 47% 11%;
+  --primary: 250 84% 60%;
+  --primary-foreground: 210 40% 98%;
 
   --secondary: 217 33% 17%;
   --secondary-foreground: 210 40% 98%;
@@ -96,7 +97,7 @@
   --muted: 217 33% 17%;
   --muted-foreground: 215 20% 65%;
 
-  --accent: 217 33% 17%;
+  --accent: 150 84% 40%;
   --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62% 30%;
@@ -114,6 +115,40 @@
     font-family: var(--font-display);
     @apply tracking-tight;
   }
+}
+
+/* Custom Gradient Utilities */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-pink-500;
+}
+
+.bg-hero-pattern {
+  background-image: radial-gradient(at 27% 37%, hsla(250, 84%, 60%, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 97% 21%, hsla(150, 84%, 40%, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 0.1) 0px, transparent 50%);
+}
+
+.glowing-shadow {
+  box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.5);
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
 }
 
 /* Print specific styles for the Resume Builder */

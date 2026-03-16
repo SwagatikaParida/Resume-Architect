@@ -8,6 +8,10 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "./pages/dashboard";
 import NewResume from "./pages/new";
 import Builder from "./pages/builder";
+import Landing from "./pages/landing";
+import Login from "./pages/login";
+import Signup from "./pages/signup";
+import Profile from "./pages/profile";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,6 +26,10 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/landing" component={Landing} />
+      <Route path="/login" component={Login} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/profile" component={Profile} />
       <Route path="/new" component={NewResume} />
       <Route path="/builder/:id" component={Builder} />
       <Route component={NotFound} />

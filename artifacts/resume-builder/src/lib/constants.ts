@@ -81,5 +81,8 @@ export const DEFAULT_RESUME_DATA: ResumeData = {
 export const TEMPLATES = [
   { id: "modern", name: "Modern", description: "Clean, professional layout with subtle accent colors." },
   { id: "classic", name: "Classic", description: "Traditional two-column layout ideal for corporate roles." },
-  { id: "minimal", name: "Minimal", description: "Ultra-clean black and white design focusing purely on content." }
+  { id: "minimal", name: "Minimal", description: "Ultra-clean black and white design focusing purely on content." },
+  { id: "executive", name: "Executive", description: "Sophisticated layout for senior leadership roles with elegant typography." },
+  { id: "creative", name: "Creative", description: "Bold, colorful design that makes your resume stand out from the crowd." },
+  { id: "tech", name: "Tech", description: "Developer-focused layout with skills matrix and GitHub-style activity." }
 ];

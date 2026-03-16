@@ -3,6 +3,9 @@ import { ResumeData } from "@workspace/api-client-react";
 import { ModernTemplate } from "../templates/ModernTemplate";
 import { ClassicTemplate } from "../templates/ClassicTemplate";
 import { MinimalTemplate } from "../templates/MinimalTemplate";
+import { ExecutiveTemplate } from "../templates/ExecutiveTemplate";
+import { CreativeTemplate } from "../templates/CreativeTemplate";
+import { TechTemplate } from "../templates/TechTemplate";
 
 interface ResumePreviewProps {
   data: ResumeData;
@@ -14,6 +17,12 @@ export const ResumePreview = forwardRef<HTMLDivElement, ResumePreviewProps>(
     
     const renderTemplate = () => {
       switch (template) {
+        case 'executive':
+          return <ExecutiveTemplate data={data} />;
+        case 'creative':
+          return <CreativeTemplate data={data} />;
+        case 'tech':
+          return <TechTemplate data={data} />;
         case 'classic':
           return <ClassicTemplate data={data} />;
         case 'minimal':
